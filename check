@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest discover -s tests -t .
+python3 -B -m force_placed_check samples/valid.json
+python3 -B -m force_placed_check --json samples/valid.json | python3 -B -c 'import json, sys; json.load(sys.stdin)'
+expect_status() {
+  expected=$1
+  shift
+  status=0
+  "$@" >/dev/null 2>/dev/null || status=$?
+  [ "$status" -eq "$expected" ] || { printf 'Expected exit %s, got %s\n' "$expected" "$status" >&2; exit 1; }
+}
+expect_status 1 python3 -B -m force_placed_check samples/fail.json
+printf '{' | expect_status 2 python3 -B -m force_placed_check -
+printf '[{"id":"X","initial":"2026-02-30"}]' | expect_status 2 python3 -B -m force_placed_check -
+printf '{}' | expect_status 2 python3 -B -m force_placed_check -
+expect_status 2 python3 -B -m force_placed_check
+expect_status 2 python3 -B -m force_placed_check --nope samples/valid.json
+if find . \( -name __pycache__ -o -name '*.pyc' \) -print | grep . >/dev/null; then
+  printf 'Python bytecode artifacts found\n' >&2
+  exit 1
+fi
