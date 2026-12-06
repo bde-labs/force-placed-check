@@ -1,0 +1,4 @@
+[
+  {"id":"SYN-001","initial":"2026-06-01","reminder":"2026-07-01","charge":"2026-07-16","mail":"first-class","evidence":"2026-07-16","cancel":"2026-07-31","fpi_start":"2026-03-01","fpi_end":"2026-07-05","borrower_start":"2026-06-10","stated_refund_days":25,"purchase":"2026-03-01","renewal_notice":"2026-12-20","renewal_charge":"2027-02-03"},
+  {"id":"SYN-002","initial":"2026-06-01","mail":"delivered","renewal_notice":"2027-01-02","renewal_charge":"2027-02-05","lapse_evidence":"2027-02-05"}
+]
