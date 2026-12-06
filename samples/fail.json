@@ -1,0 +1,12 @@
+[
+ {"id":"ERR-INITIAL-REMINDER-LEAD","initial":"2026-06-01","reminder":"2026-07-01","charge":"2026-07-15"},
+ {"id":"ERR-REMINDER-MISSING","initial":"2026-06-01","charge":"2026-07-16"},
+ {"id":"ERR-REMINDER-EMBARGO","initial":"2026-06-01","reminder":"2026-06-30"},
+ {"id":"ERR-MAIL-CLASS","initial":"2026-06-01","mail":"standard"},
+ {"id":"ERR-EVIDENCE-WINDOW","initial":"2026-06-01","reminder":"2026-07-01","charge":"2026-07-16","evidence":"2026-07-15"},
+ {"id":"ERR-CANCEL-LATE","initial":"2026-06-01","evidence":"2026-07-16","cancel":"2026-08-01"},
+ {"id":"ERR-REFUND-DAYS","initial":"2026-06-01","fpi_start":"2026-03-01","borrower_start":"2026-06-10","fpi_end":"2026-07-05","stated_refund_days":26},
+ {"id":"ERR-RENEWAL-MISSING","initial":"2026-06-01","renewal_charge":"2027-02-03"},
+ {"id":"ERR-RENEWAL-LEAD","initial":"2026-06-01","renewal_notice":"2026-12-20","renewal_charge":"2027-02-02"},
+ {"id":"ERR-RENEWAL-ANNIVERSARY","initial":"2026-06-01","purchase":"2026-03-01","renewal_notice":"2027-03-01"}
+]
